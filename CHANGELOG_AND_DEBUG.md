@@ -59,3 +59,12 @@
 - **验证结果**：
   - `file` 命令校验全部 9 张图片均为有效 JPEG，3 个字体均为有效 WOFF2。
   - 重新执行 `npm run build` 并重启 `127.0.0.1:3456` 后验证全量静态资源返回 `HTTP 200`。
+
+## 2026-12-12 12:19 — 部署至 Vercel 并自动同步云端 Neon 数据库表结构
+
+- **背景 / 问题现象**：推送项目到 GitHub 并部署至 Vercel 后，`/api/health` 返回 `200`，但 `/api/journey` 返回 `503`；原因是云端 Neon PostgreSQL 尚未建表（`cultivators` 与 `whispers`），且原 `drizzle.config.json` 硬编码了本地数据库 URL。
+- **具体改动与涉及文件**：
+  - 将 [drizzle.config.json](file:///Users/sunting/antigravit/clone-world-apart-game/drizzle.config.json) 替换为 [drizzle.config.ts](file:///Users/sunting/antigravit/clone-world-apart-game/drizzle.config.ts)，改为从 `process.env.DATABASE_URL` 动态读取连接串。
+  - 更新 [package.json](file:///Users/sunting/antigravit/clone-world-apart-game/package.json) 的 `build` 脚本为 `drizzle-kit push --force && next build`，确保每次 Vercel 构建时自动同步表结构。
+- **验证结果**：
+  - 本地 `npx drizzle-kit push --force` 验证通过，随后推送至 GitHub 触发 Vercel 生产部署并实测 `/api/journey` 接口。
