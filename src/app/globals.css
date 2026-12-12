@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "./mountain.css";
+@import "./interface.css";
+@import "./scenes.css";
+
+@font-face{font-family:YunSong;src:url('/fonts/serif.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:YunBrush;src:url('/fonts/brush.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:YunExtra;src:url('/fonts/characters.woff2') format('woff2');font-weight:400 900;font-display:swap}
+[inert] .mountain *{animation-play-state:paused!important}
+:root{
+  color-scheme:dark;
+  --gold:#f6d798; --bright:#ffedbc; --ivory:#fff6dc; --dim:#b8c9c6; --jade:#8ee2ce; --ink:#10252b; --line:#d6b9815e;
+  --serif:YunSong,"Songti SC",STSong,SimSun,"Noto Serif CJK SC",YunExtra,serif; --brush:YunBrush,"STKaiti",KaiTi,var(--serif);
+  --text-shadow:0 2px 3px #0a1116,0 1px 7px #051219c9;
+  --side:clamp(20px,2.15vw,48px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#101e25;color:var(--ivory);font:500 16px/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;border:none;background:none;cursor:pointer;touch-action:manipulation;transition:filter .22s,transform .22s,background-color .22s,color .22s,border-color .22s;user-select:none;line-height:1.4}
+button:not(:disabled):active{filter:brightness(.88)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.47;filter:saturate(.4)}
+button svg{flex-shrink:0}
+em,i{font-style:normal} h1,h2,h3,h4,p{margin:0}b,strong,h1,h2,h3,h4{font-weight:600}
+.game{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;isolation:isolate;user-select:none;font-size:clamp(15px,1.08vw,18px)}
+.game.static *,.game.static *::after,.game.static *::before{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+.game.static .timing .gauge span{transition:none!important}
+.art{display:inline-block;flex:none;aspect-ratio:1/1;width:2em;background:url('/art/items.webp') no-repeat;background-size:400% 400%;vertical-align:middle;pointer-events:none}
+.flip{transform:scaleX(-1)}
+.flip.wing{transform:scaleX(-1)}
+.wing{width:5.8em;color:var(--gold)}
+.crest,.aura{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--gold)}
+.aura{animation:revolve 38s linear infinite;opacity:.64}
+.meter>span{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;color:var(--dim);font-size:.92em}
+.meter>span span:last-child{color:var(--bright)}
+.meter>div{height:8px;background:#061316cc;border:1px solid var(--line);border-radius:9px}
+.meter i{display:block;height:100%;border-radius:9px;transition:width .35s;background:linear-gradient(to right,#4c978f,#b3ffe0);box-shadow:0 0 8px #88ffdb55}
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particles>i{left:var(--x);position:absolute;top:-5%;display:block;animation:drift var(--dur) linear infinite var(--delay)}
+.petal{width:14px;height:9px;border-radius:90% 20% 70% 20%;background:linear-gradient(160deg,#ffeae8 0%,#f7adb5 58%,#ca5d73 100%);box-shadow:0 0 6px #fcc0c555}
+.particles>i.mote{width:3px;height:3px;top:auto;bottom:-4%;background:#fffde1;border-radius:50%;box-shadow:0 0 5px 1px #ffdc9e,0 0 12px 2px #ffb2378a;animation-name:motes}
+.gold-dust .mote{width:5px;height:5px}
+@keyframes drift{0%{opacity:0;transform:translate(6vw,-5vh) rotate(30deg) scale(var(--scale))}13%{opacity:.92}30%{transform:translate(-1vw,31vh) rotate(160deg) rotateX(50deg) scale(var(--scale))}58%{transform:translate(10vw,66vh) rotate(380deg) rotateX(225deg) scale(var(--scale))}88%{opacity:.8}100%{opacity:0;transform:translate(13vw,110vh) rotate(640deg) rotateX(420deg) scale(var(--scale))}}
+@keyframes motes{0%{opacity:0;transform:translate(0,0)}25%{opacity:.8}65%{opacity:.3}80%{opacity:.95}100%{opacity:0;transform:translate(9vw,-80vh)}}
+@keyframes revolve{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.6}46%{opacity:1;filter:brightness(1.22)}}
+@keyframes enter{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(max-width:820px){:root{--side:16px}.game{font-size:14px}}
+@media(max-width:560px){:root{--side:12px}}
+@media(max-height:530px) and (orientation:landscape){:root{--side:16px}.game{font-size:14px}}
